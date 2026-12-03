@@ -26,7 +26,9 @@ video { display: block; width: 100%; height: auto; background: #000; }
 .beat video { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; }
 .big { font-size: 2.4rem; font-weight: 650; line-height: 1.1; }
 .sim { color: var(--muted); font-size: 0.9rem; }
-#request { margin: 32px 0 24px; }
+#closer { margin: 8px 0 0; font-size: 0.9rem; }
+#closer a { color: var(--muted); }
+#request { margin: 32px 0 24px; display: flex; gap: 28px; flex-wrap: wrap; }
 a { color: var(--ink); }
 </style>
 </head>
@@ -36,14 +38,16 @@ a { color: var(--ink); }
 <h1>Describe the motion <span class="nw">you need.</span><br>Get a machine that makes it.</h1>
 <video id="clip" src="clip-1.mp4" poster="clip-1.jpg" autoplay muted playsinline preload="auto"
   aria-label="Mechanisms drawing the word mechanismo"></video>
+<p id="closer"><a id="closer-link" href="clip-1.html">See these mechanisms up close</a></p>
 <script>
 // One clip at random on each load; each plays once and holds its last frame (its poster is that frame).
-// Without script, the first one plays.
+// Without script, the first one plays. The link under it goes to the page for the clip that plays.
 (function () {
   var clips = ["clip-1", "clip-2", "clip-3", "clip-4", "clip-5", "clip-6", "clip-7", "clip-8"];
   var pick = clips[Math.floor(Math.random() * clips.length)];
   var v = document.getElementById("clip");
   if (pick !== clips[0]) { v.poster = pick + ".jpg"; v.src = pick + ".mp4"; }
+  document.getElementById("closer-link").href = pick + ".html";
 })();
 </script>
 <section id="example">
@@ -73,7 +77,7 @@ a { color: var(--ink); }
     </div>
   </div>
 </section>
-<p id="request"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeW5MosCBMMwVs9FeQQJZHUDAw5PEPLi32JJvHCG7-KHgdfFw/viewform">Request a design</a></p>
+<p id="request"><a href="line.html">Explore this line</a><a href="request.html">Request a design</a></p>
 </main>
 </body>
 </html>
