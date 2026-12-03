@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a design · mechanismo</title>
+<meta name="description" content="Tell us what your mechanism must do.">
+<style>
+:root { color-scheme: dark; --ink: #e6e8ea; --muted: #a3adb5; --line: #2a2f33; --bg: #000; --field: #0b0d0e; --bad: #e0857a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+main { max-width: 680px; margin: 0 auto; padding: 28px 16px 64px; }
+#name { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.04em; margin: 4px 0 18px; }
+#name a { color: inherit; text-decoration: none; }
+h1 { font-size: clamp(1.25rem, 5.6vw, 2.2rem); line-height: 1.15; font-weight: 650; margin: 0 0 14px; }
+.intro { color: var(--muted); margin: 0 0 8px; white-space: pre-line; }
+#bar { height: 2px; background: var(--line); margin: 26px 0 0; }
+#bar div { height: 100%; width: 0; background: var(--ink); transition: width .3s; }
+#step { color: var(--muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 22px 0 4px; }
+#step:empty, #ptitle:empty, #phelp:empty { display: none; }
+h2 { font-size: 1.25rem; font-weight: 650; margin: 0 0 4px; }
+.pagehelp { color: var(--muted); margin: 0 0 8px; }
+.q { border-top: 1px solid var(--line); padding: 22px 0 6px; }
+.q > .qt { display: block; font-weight: 600; margin-bottom: 4px; }
+.opt-note { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.help { color: var(--muted); font-size: 0.92rem; margin: 0 0 10px; }
+input[type=text], input[type=email], input[type=url], input[type=number], textarea, select {
+  width: 100%; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line);
+  border-radius: 6px; padding: 10px 12px; outline: none; }
+input:focus, textarea:focus, select:focus { border-color: var(--muted); }
+textarea { min-height: 88px; resize: vertical; }
+select { appearance: none; padding-right: 36px; background-repeat: no-repeat; background-size: 5px 5px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; }
+.opt { display: flex; gap: 12px; align-items: flex-start; padding: 9px 12px; margin: 6px 0; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.opt:hover { border-color: #3b4247; }
+.opt > span { flex: 1; min-width: 0; }
+.opt input[type=radio], .opt input[type=checkbox] { appearance: none; flex: none; width: 16px; height: 16px; margin: 4px 0 0; border: 1px solid var(--muted); background: transparent; cursor: pointer; }
+.opt input[type=radio] { border-radius: 50%; }
+.opt input[type=checkbox] { border-radius: 3px; }
+.opt input[type=radio]:checked, .opt input[type=checkbox]:checked { background: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 3px var(--bg); }
+.opt input:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+.opt:has(input:checked) { border-color: var(--muted); }
+.opt .other { display: block; margin-top: 8px; padding: 6px 10px; }
+.gridwrap { overflow-x: auto; }
+table.grid { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.grid th { color: var(--muted); font-weight: 400; padding: 6px 4px; text-align: center; }
+table.grid td { text-align: center; padding: 8px 4px; border-top: 1px solid var(--line); }
+table.grid th:first-child, table.grid td:first-child { text-align: left; }
+table.grid .opt { border: 0; padding: 0; margin: 0; justify-content: center; }
+.err { color: var(--bad); font-size: 0.9rem; margin: 6px 0 0; display: none; }
+.q.bad .err { display: block; }
+.q.bad input, .q.bad textarea, .q.bad select { border-color: var(--bad); }
+#sendErr { color: var(--bad); margin: 18px 0 0; }
+#sendErr:empty { display: none; }
+.nav { display: flex; gap: 12px; margin-top: 28px; }
+button { font: inherit; font-weight: 600; color: var(--bg); background: var(--ink); border: 1px solid var(--ink); border-radius: 6px; padding: 10px 20px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.back { color: var(--ink); background: transparent; border-color: var(--line); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 18px; font-size: 0.9rem; }
+a { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<p id="name"><a href="./">mechanismo</a></p>
+<h1 id="title">Request a mechanism design</h1>
+<p class="intro" id="intro"></p>
+<div id="bar"><div></div></div>
+<form id="f" novalidate>
+  <p id="step"></p>
+  <h2 id="ptitle"></h2>
+  <p class="pagehelp" id="phelp"></p>
+  <div id="qs"><noscript><p>This form needs JavaScript.</p></noscript></div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input id="website" tabindex="-1" autocomplete="off"></label></div>
+  <p id="sendErr" role="alert"></p>
+  <div class="nav"><button type="button" class="back" id="back">Back</button><button type="submit" id="next">Next</button></div>
+</form>
+<footer><p><a href="./">Home</a></p></footer>
+</main>
+<script src="request-form.js"></script>
+<script>
+// Where the answers go: the form script's web app (see request-form.js for the questions).
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzb8qjvauNFaqYln4bS4Kpldqf9uSuIu5ymmbXnYi6YficT4VrULMLKe1Ucb1LdRxjKoA/exec";
+
+(function () {
+  var Q = FORM.questions, answers = {}, visited = [], cur = "job";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
+  var onPage = function (p) { return Q.filter(function (q) { return q.page === p; }); };
+  var pageOf = function (k) { return FORM.pages.filter(function (p) { return p.key === k; })[0]; };
+  $("title").textContent = FORM.title;
+  $("intro").textContent = FORM.intro;
+
+  function field(q) {
+    var id = "q_" + q.key, v = answers[q.key], group = q.type === "radio" || q.type === "check" || q.type === "grid", h = "";
+    h += (group ? '<div class="qt" id="' + id + '_t">' : '<label class="qt" for="' + id + '">') + esc(q.title) +
+         (q.req ? "" : '<span class="opt-note">optional</span>') + (group ? "</div>" : "</label>");
+    if (q.help) h += '<p class="help">' + esc(q.help) + "</p>";
+    if (q.type === "para") h += '<textarea id="' + id + '" maxlength="4000">' + esc(v || "") + "</textarea>";
+    else if (q.type === "text" || q.type === "email" || q.type === "url")
+      h += '<input id="' + id + '" type="' + q.type + '" maxlength="500" value="' + esc(v || "") + '"' +
+           (q.type === "url" ? ' placeholder="https://"' : "") + (q.type === "email" ? ' autocomplete="email"' : "") +
+           (q.key === "you_name" ? ' autocomplete="name"' : "") + ">";
+    else if (q.type === "num")
+      h += '<input id="' + id + '" type="number" inputmode="decimal" step="any" min="' + q.min + '" max="' + q.max + '" value="' + esc(v || "") + '">';
+    else if (q.type === "list") {
+      h += '<select id="' + id + '"><option value="">Choose</option>';
+      q.choices.forEach(function (c) { h += "<option" + (v === c ? " selected" : "") + ">" + esc(c) + "</option>"; });
+      h += "</select>";
+    } else if (q.type === "radio" || q.type === "check") {
+      var t = q.type === "radio" ? "radio" : "checkbox", vs = [].concat(v || []);
+      q.choices.forEach(function (c) {
+        h += '<label class="opt"><input type="' + t + '" name="' + id + '" value="' + esc(c) + '"' + (vs.indexOf(c) >= 0 ? " checked" : "") + "><span>" + esc(c) + "</span></label>";
+      });
+      if (q.other) {
+        var other = v && q.choices.indexOf(v) < 0 ? v : "";
+        h += '<label class="opt"><input type="radio" name="' + id + '" value="__other"' + (other ? " checked" : "") + '><span>Other' +
+             '<input class="other" type="text" id="' + id + '_other" maxlength="500" aria-label="Other" value="' + esc(other) + '"></span></label>';
+      }
+    } else if (q.type === "grid") {
+      h += '<div class="gridwrap"><table class="grid"><tr><th></th>';
+      q.choices.forEach(function (c) { h += "<th>" + esc(c) + "</th>"; });
+      h += "</tr>";
+      q.rows.forEach(function (r, ri) {
+        h += "<tr><td>" + esc(r) + "</td>";
+        q.choices.forEach(function (c) {
+          h += '<td><label class="opt"><input type="radio" name="' + id + "_" + ri + '" value="' + esc(c) + '"' +
+               (v && v[ri] === c ? " checked" : "") + ' aria-label="' + esc(r + ": " + c) + '"></label></td>';
+        });
+        h += "</tr>";
+      });
+      h += "</table></div>";
+    }
+    h += '<p class="err"></p>';
+    var wrap = document.createElement("div");
+    wrap.className = "q"; wrap.setAttribute("data-key", q.key); wrap.innerHTML = h;
+    if (group) { wrap.setAttribute("role", q.type === "check" ? "group" : "radiogroup"); wrap.setAttribute("aria-labelledby", id + "_t"); }
+    return wrap;
+  }
+
+  // An answer as the Google Form gives it: text, a list of checkbox picks, or one pick per grid row ("" for none).
+  function read(q) {
+    var id = "q_" + q.key;
+    if (q.type === "radio") {
+      var r = document.querySelector('input[name="' + id + '"]:checked');
+      if (!r) return "";
+      return r.value === "__other" ? $(id + "_other").value.trim() : r.value;
+    }
+    if (q.type === "check") return [].map.call(document.querySelectorAll('input[name="' + id + '"]:checked'), function (x) { return x.value; });
+    if (q.type === "grid") return q.rows.map(function (r, ri) { var x = document.querySelector('input[name="' + id + "_" + ri + '"]:checked'); return x ? x.value : ""; });
+    return $(id).value.trim();
+  }
+
+  function problem(q, v) {
+    var empty = v === "" || (Array.isArray(v) && (q.type === "grid" ? v.indexOf("") >= 0 : v.length === 0));
+    if (q.req && empty) return q.type === "grid" ? "Pick one in each row." : "This one is needed.";
+    if (v === "" || (Array.isArray(v) && v.length === 0)) return "";
+    if (q.type === "num") { var n = Number(v); if (!isFinite(n) || n < q.min || n > q.max) return "A number from " + q.min + " to " + q.max + "."; }
+    if (q.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return "An email address.";
+    if (q.type === "url" && !/^https?:\/\/\S+$/.test(v)) return "A link, starting https://";
+    return "";
+  }
+
+  function nextPage(page) {
+    var to = null;
+    onPage(page).forEach(function (q) {
+      (FORM.routes[q.key] || []).forEach(function (pair) { if (pair[0] === answers[q.key]) to = pair[1]; });
+    });
+    if (to) return to;
+    if (FORM.after[page]) return FORM.after[page];
+    var i = FORM.pages.indexOf(pageOf(page));
+    return FORM.pages[i + 1] ? FORM.pages[i + 1].key : null;
+  }
+
+  function left(page) {   // about how many pages are still to go after this one
+    var n = 0, p = page;
+    if (onPage(page).some(function (q) { return FORM.routes[q.key]; })) { n = 1; p = "carry"; }
+    while ((p = (FORM.after[p] || (FORM.pages[FORM.pages.indexOf(pageOf(p)) + 1] || {}).key)) && n < 20) n++;
+    return n;
+  }
+
+  function show(page) {
+    cur = page;
+    var p = pageOf(page), first = page === "job";
+    $("title").style.display = $("intro").style.display = first ? "" : "none";
+    $("bar").style.display = first ? "none" : "";
+    $("step").textContent = first ? "" : "Step " + (visited.length + 1);
+    $("ptitle").textContent = p.title;
+    $("phelp").textContent = p.help || "";
+    $("sendErr").textContent = "";
+    var qs = $("qs"); qs.innerHTML = "";
+    onPage(page).forEach(function (q) { qs.appendChild(field(q)); });
+    $("back").style.display = visited.length ? "" : "none";
+    $("next").textContent = page === "you" ? "Send request" : "Next";
+    var done = visited.length, todo = page === "you" ? 1 : left(page) + 1;
+    $("bar").firstChild.style.width = Math.round(100 * done / (done + todo)) + "%";
+    window.scrollTo(0, 0);
+  }
+
+  function send() {
+    var path = visited.concat(cur), out = {};
+    Q.forEach(function (q) {
+      var v = answers[q.key];
+      if (path.indexOf(q.page) < 0 || v === undefined || v === "" || (Array.isArray(v) && q.type !== "grid" && !v.length)) return;
+      out[q.key] = v;
+    });
+    var btn = $("next");
+    btn.disabled = true; btn.textContent = "Sending";
+    var fail = function () {
+      btn.disabled = false; btn.textContent = "Send request";
+      $("sendErr").textContent = "It could not be sent just now. Your answers are still here: please try again in a minute.";
+    };
+    if (!ENDPOINT) return fail();
+    fetch(ENDPOINT, {method: "POST", body: JSON.stringify({answers: out, website: $("website").value})})
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) return fail();
+        $("qs").innerHTML = "<p>" + esc(FORM.confirmation) + "</p>" + (r.ref ? '<p class="help">Reference: ' + esc(r.ref) + "</p>" : "");
+        $("ptitle").textContent = "Request sent"; $("phelp").textContent = ""; $("step").textContent = "";
+        document.querySelector(".nav").style.display = "none"; $("bar").firstChild.style.width = "100%";
+        window.scrollTo(0, 0);
+      }, fail);
+  }
+
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    onPage(cur).forEach(function (q) {
+      var v = read(q), msg = problem(q, v), el = document.querySelector('.q[data-key="' + q.key + '"]');
+      el.classList.toggle("bad", !!msg); el.querySelector(".err").textContent = msg;
+      if (msg) firstBad = firstBad || el; else answers[q.key] = v;
+    });
+    if (firstBad) { firstBad.scrollIntoView({block: "center"}); return; }
+    var n = nextPage(cur);
+    if (n) { visited.push(cur); show(n); } else send();
+  });
+  $("back").addEventListener("click", function () {
+    onPage(cur).forEach(function (q) { answers[q.key] = read(q); });
+    show(visited.pop());
+  });
+  show("job");
+})();
+</script>
+</body>
+</html>
