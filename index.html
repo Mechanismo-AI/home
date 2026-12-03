@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mechanismo</title>
+<meta name="description" content="Describe the motion you need. Get a machine that makes it.">
+<style>
+:root { color-scheme: dark; --ink: #e6e8ea; --muted: #a3adb5; --line: #2a2f33; --bg: #000; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+#name { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.04em; margin: 4px 0 18px; }
+h1 { font-size: clamp(1.25rem, 5.6vw, 2.6rem); line-height: 1.15; font-weight: 650; margin: 0 0 22px; max-width: 20em; }
+h1 .nw { white-space: nowrap; }
+video { display: block; width: 100%; height: auto; background: #000; }
+#clip { aspect-ratio: 16 / 9; }
+#example { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 24px; }
+#example h2 { color: var(--muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 18px; }
+.beats { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 760px) { .beats { grid-template-columns: 1fr; gap: 26px; } }
+.beat h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.beat h3 span { color: var(--muted); font-weight: 400; margin-right: 8px; }
+.beat p { margin: 0 0 6px; }
+.beat ul { margin: 0; padding-left: 1.1em; }
+.beat li { margin: 0 0 6px; }
+.beat video { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; }
+.big { font-size: 2.4rem; font-weight: 650; line-height: 1.1; }
+.sim { color: var(--muted); font-size: 0.9rem; }
+#request { margin: 32px 0 24px; }
+a { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<p id="name">mechanismo</p>
+<h1>Describe the motion <span class="nw">you need.</span><br>Get a machine that makes it.</h1>
+<video id="clip" src="clip-1.mp4" poster="clip-1.jpg" autoplay muted playsinline preload="auto"
+  aria-label="Mechanisms drawing the word mechanismo"></video>
+<script>
+// One clip at random on each load; each plays once and holds its last frame (its poster is that frame).
+// Without script, the first one plays.
+(function () {
+  var clips = ["clip-1", "clip-2", "clip-3", "clip-4", "clip-5", "clip-6", "clip-7", "clip-8"];
+  var pick = clips[Math.floor(Math.random() * clips.length)];
+  var v = document.getElementById("clip");
+  if (pick !== clips[0]) { v.poster = pick + ".jpg"; v.src = pick + ".mp4"; }
+})();
+</script>
+<section id="example">
+  <h2>One example</h2>
+  <div class="beats">
+    <div class="beat">
+      <h3><span>1</span>The need</h3>
+      <ul>
+        <li>Carry a 20&nbsp;g puck 120&nbsp;mm along a level track.</li>
+        <li>Halfway, hold it still under a label head for a fifth of a second, within 3&nbsp;mm.</li>
+        <li>Once every 2 seconds, from one turning shaft.</li>
+        <li>Keep working with every part made to a ±0.3&nbsp;mm tolerance.</li>
+      </ul>
+    </div>
+    <div class="beat">
+      <h3><span>2</span>The mechanism</h3>
+      <video src="example.mp4" poster="example.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="The mechanism that came back, turning"></video>
+      <p>Designed in under two minutes.</p>
+      <p class="sim">Shown at half speed.</p>
+    </div>
+    <div class="beat">
+      <h3><span>3</span>The proof</h3>
+      <p class="big">80 of 80</p>
+      <p>copies, each with every part made to that tolerance, still did the job.</p>
+      <p class="sim">Simulated, not built.</p>
+    </div>
+  </div>
+</section>
+<p id="request"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeW5MosCBMMwVs9FeQQJZHUDAw5PEPLi32JJvHCG7-KHgdfFw/viewform">Request a design</a></p>
+</main>
+</body>
+</html>
