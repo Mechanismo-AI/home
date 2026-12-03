@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mechanismo: clip 5 up close</title>
+<meta name="description" content="The mechanisms from one of mechanismo's clips, up close. Simulated, not built.">
+<style>
+:root { color-scheme: dark; --ink: #e6e8ea; --muted: #a3adb5; --line: #2a2f33; --bg: #000; --red: #c82834; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+#name { margin: 4px 0 18px; font-size: 0.95rem; letter-spacing: 0.04em; }
+#name a { color: var(--muted); text-decoration: none; }
+h1 { font-size: clamp(1.25rem, 4.6vw, 2.1rem); line-height: 1.15; font-weight: 650; margin: 0 0 8px; }
+.lede { margin: 0 0 4px; max-width: 46em; }
+.sim { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+button, select { font: inherit; font-size: 0.9rem; padding: 4px 10px; background: #111; color: var(--ink); border: 1px solid #3a4248; border-radius: 4px; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 6px 0 18px; }
+.hide { display: none !important; }
+#foot { margin: 32px 0 24px; display: flex; gap: 28px; flex-wrap: wrap; }
+a { color: var(--ink); }
+.bar { display: flex; gap: 8px; margin: 0 0 8px; align-items: center; }
+.bar label { color: var(--muted); font-size: 0.9rem; margin-left: auto; }
+#view { position: relative; overflow: hidden; aspect-ratio: 2880 / 1800; outline: 1px solid var(--line); border-radius: 6px; touch-action: none; cursor: grab; background: #000; }
+#stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+#stage img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.mk { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); width: 24px; height: 24px; padding: 0; border-radius: 50%;
+      font: 600 12px/22px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,0.55); border: 1px solid rgba(230,232,234,0.7); cursor: pointer; }
+.mk.on, li.on b { background: var(--red); border-color: var(--red); color: #fff; }
+.nolabels .mk { display: none; }
+ol { list-style: none; padding: 0; margin: 0; columns: 3 15em; column-gap: 28px; }
+li { display: flex; gap: 10px; break-inside: avoid; padding: 6px 0; cursor: pointer; }
+li b { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #555; font-size: 12px; line-height: 22px; text-align: center; }
+li span { display: flex; flex-direction: column; line-height: 1.3; }
+li small { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+</style>
+</head>
+<body>
+<main>
+<p id="name"><a href="index.html">mechanismo</a></p>
+<h1>Seventeen mechanisms, one word</h1>
+<p class="lede">The mechanisms from this clip, stopped as the word is finished, seen from above and to the right. Each one turns once and draws its part of a letter.</p>
+<p class="sim">Simulated, not built.</p>
+<div class="bar"><button id="in" type="button" aria-label="zoom in">+</button><button id="out" type="button" aria-label="zoom out">&minus;</button><button id="fit" type="button">Fit</button>
+<label><input id="lab" type="checkbox" checked> Numbers</label></div>
+<div id="view"><div id="stage"><img src="clip-5-up-close.jpg" width="2880" height="1800" alt="The mechanisms of clip 5, seen from above and to the right" draggable="false"><button class="mk" data-n="1" style="left:28.92%;top:4.58%" aria-label="1">1</button><button class="mk" data-n="2" style="left:31.75%;top:7.43%" aria-label="2">2</button><button class="mk" data-n="3" style="left:34.80%;top:9.05%" aria-label="3">3</button><button class="mk" data-n="4" style="left:2.28%;top:49.35%" aria-label="4">4</button><button class="mk" data-n="5" style="left:36.63%;top:11.11%" aria-label="5">5</button><button class="mk" data-n="6" style="left:68.32%;top:76.26%" aria-label="6">6</button><button class="mk" data-n="7" style="left:44.91%;top:12.40%" aria-label="7">7</button><button class="mk" data-n="8" style="left:42.60%;top:12.44%" aria-label="8">8</button><button class="mk" data-n="9" style="left:74.12%;top:79.11%" aria-label="9">9</button><button class="mk" data-n="10" style="left:54.19%;top:42.23%" aria-label="10">10</button><button class="mk" data-n="11" style="left:77.45%;top:81.06%" aria-label="11">11</button><button class="mk" data-n="12" style="left:78.93%;top:76.15%" aria-label="12">12</button><button class="mk" data-n="13" style="left:44.79%;top:23.18%" aria-label="13">13</button><button class="mk" data-n="14" style="left:47.27%;top:24.12%" aria-label="14">14</button><button class="mk" data-n="15" style="left:60.35%;top:21.06%" aria-label="15">15</button><button class="mk" data-n="16" style="left:50.48%;top:25.12%" aria-label="16">16</button><button class="mk" data-n="17" style="left:61.24%;top:14.23%" aria-label="17">17</button></div></div>
+<p class="hint">Drag to move, wheel or pinch to zoom. Tap a number to find it in the list.</p>
+<ol><li data-n="1"><b>1</b><span>The first m’s first arch<small>3 moving parts &middot; layer 2 of 9, from the back</small></span></li><li data-n="2"><b>2</b><span>The first m’s second arch<small>3 moving parts &middot; layer 3 of 9, from the back</small></span></li><li data-n="3"><b>3</b><span>The e’s curve<small>3 moving parts &middot; layer 2 of 9, from the back</small></span></li><li data-n="4"><b>4</b><span>The e’s bar<small>3 moving parts &middot; layer 1 of 9, from the back</small></span></li><li data-n="5"><b>5</b><span>The c’s curve<small>3 moving parts &middot; layer 6 of 9, from the back</small></span></li><li data-n="6"><b>6</b><span>The h’s upright<small>3 moving parts &middot; layer 2 of 9, from the back</small></span></li><li data-n="7"><b>7</b><span>The h’s arch<small>3 moving parts &middot; layer 6 of 9, from the back</small></span></li><li data-n="8"><b>8</b><span>The a’s bowl<small>3 moving parts &middot; layer 5 of 9, from the back</small></span></li><li data-n="9"><b>9</b><span>The a’s upright<small>3 moving parts &middot; layer 3 of 9, from the back</small></span></li><li data-n="10"><b>10</b><span>The n’s arch<small>3 moving parts &middot; layer 7 of 9, from the back</small></span></li><li data-n="11"><b>11</b><span>The i’s stem<small>3 moving parts &middot; layer 4 of 9, from the back</small></span></li><li data-n="12"><b>12</b><span>The i’s dot<small>3 moving parts &middot; layer 5 of 9, from the back</small></span></li><li data-n="13"><b>13</b><span>The s’s top curve<small>3 moving parts &middot; layer 9 of 9, from the back</small></span></li><li data-n="14"><b>14</b><span>The s’s bottom curve<small>3 moving parts &middot; layer 8 of 9, from the back</small></span></li><li data-n="15"><b>15</b><span>The last m’s first arch<small>3 moving parts &middot; layer 6 of 9, from the back</small></span></li><li data-n="16"><b>16</b><span>The last m’s second arch<small>3 moving parts &middot; layer 8 of 9, from the back</small></span></li><li data-n="17"><b>17</b><span>The o’s ring<small>3 moving parts &middot; layer 1 of 9, from the back</small></span></li></ol>
+<p id="foot"><a href="index.html">&larr; Back to mechanismo</a><a href="request.html">Request a design</a></p>
+</main>
+<script>
+(function () {
+  var view = document.getElementById("view"), stage = document.getElementById("stage");
+  var s = 1, x = 0, y = 0, MAX = 6;
+  function clamp() {
+    var w = view.clientWidth, h = view.clientHeight;
+    s = Math.min(MAX, Math.max(1, s));
+    x = Math.min(0, Math.max(w - w * s, x)); y = Math.min(0, Math.max(h - h * s, y));
+  }
+  function draw() { clamp(); stage.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; stage.style.setProperty("--inv", 1 / s); }
+  function zoomAt(f, px, py) { var ns = Math.min(MAX, Math.max(1, s * f)); x = px - (px - x) * ns / s; y = py - (py - y) * ns / s; s = ns; draw(); }
+  function centre(f) { zoomAt(f, view.clientWidth / 2, view.clientHeight / 2); }
+  document.getElementById("in").onclick = function () { centre(1.5); };
+  document.getElementById("out").onclick = function () { centre(1 / 1.5); };
+  document.getElementById("fit").onclick = function () { s = 1; x = 0; y = 0; draw(); };
+  document.getElementById("lab").onchange = function () { view.classList.toggle("nolabels", !this.checked); };
+  view.addEventListener("wheel", function (e) { e.preventDefault(); var r = view.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  var pts = {}, last = null;
+  view.addEventListener("pointerdown", function (e) { if (e.target.classList.contains("mk")) return; view.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY]; last = null; });
+  view.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return;
+    var ids = Object.keys(pts), r = view.getBoundingClientRect();
+    if (ids.length === 1) { x += e.clientX - pts[e.pointerId][0]; y += e.clientY - pts[e.pointerId][1]; pts[e.pointerId] = [e.clientX, e.clientY]; draw(); return; }
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (last) zoomAt(d / last, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+    last = d;
+  });
+  function up(e) { delete pts[e.pointerId]; last = null; }
+  view.addEventListener("pointerup", up); view.addEventListener("pointercancel", up);
+  view.addEventListener("dblclick", function (e) { var r = view.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+  function pick(n, scroll) {
+    document.querySelectorAll(".on").forEach(function (el) { el.classList.remove("on"); });
+    document.querySelectorAll('[data-n="' + n + '"]').forEach(function (el) { el.classList.add("on"); });
+    if (scroll) document.querySelector('li[data-n="' + n + '"]').scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  document.querySelectorAll(".mk").forEach(function (b) { b.onclick = function () { pick(b.dataset.n, true); }; });
+  document.querySelectorAll("li").forEach(function (li) { li.onclick = function () { pick(li.dataset.n, false); view.scrollIntoView({ block: "nearest", behavior: "smooth" }); }; });
+  window.addEventListener("resize", draw);
+})();
+</script>
+</body>
+</html>
