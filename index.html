@@ -50,7 +50,8 @@ a { color: var(--ink); }
   document.getElementById("closer-link").href = document.getElementById("clip-link").href = pick + ".html";
 })();
 </script>
-<section id="example">
+<template id="line-1" data-page="line.html">
+<section id="example" data-line="1">
   <h2>One example</h2>
   <div class="beats">
     <div class="beat">
@@ -64,7 +65,7 @@ a { color: var(--ink); }
     </div>
     <div class="beat">
       <h3><span>2</span>The machine</h3>
-      <video src="example.mp4" poster="example.jpg" autoplay muted loop playsinline preload="auto"
+      <video src="line-1.mp4" poster="line-1.jpg" autoplay muted loop playsinline preload="auto"
         aria-label="The line that came back, running"></video>
       <p>Five machines, timed to hand the puck on.</p>
       <p class="sim">Shown at half speed.</p>
@@ -77,7 +78,165 @@ a { color: var(--ink); }
     </div>
   </div>
 </section>
-<p id="request"><a href="line.html?fps">Explore this example</a><a href="request.html">Request a design</a></p>
+</template>
+<template id="line-2" data-page="line-2.html">
+<section id="example" data-line="2">
+  <h2>One example</h2>
+  <div class="beats">
+    <div class="beat">
+      <h3><span>1</span>The need</h3>
+      <ul>
+        <li>Pass a 25&nbsp;mm, 20&nbsp;g puck through three stations: in 100&nbsp;mm, across 120&nbsp;mm, out 100&nbsp;mm.</li>
+        <li>Set it down in a rest between moves, and hold it still within 3&nbsp;mm wherever it changes hands.</li>
+        <li>Stop it under a label head once on the way.</li>
+        <li>Every 2 seconds, from one turning shaft, with every part made to a ±0.3&nbsp;mm tolerance.</li>
+      </ul>
+    </div>
+    <div class="beat">
+      <h3><span>2</span>The machine</h3>
+      <video src="line-2.mp4" poster="line-2.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="The line that came back, running"></video>
+      <p>Three machines, timed to hand the puck on.</p>
+      <p class="sim">Shown at half speed.</p>
+    </div>
+    <div class="beat">
+      <h3><span>3</span>The proof</h3>
+      <p class="big">100 of 100</p>
+      <p>copies of the whole line, each built with those errors and its shafts set up to half a degree off, still did the job.</p>
+      <p class="sim">Simulated, not built.</p>
+    </div>
+  </div>
+</section>
+</template>
+<template id="line-3" data-page="line-3.html">
+<section id="example" data-line="3">
+  <h2>One example</h2>
+  <div class="beats">
+    <div class="beat">
+      <h3><span>1</span>The need</h3>
+      <ul>
+        <li>Bring a 25&nbsp;mm, 20&nbsp;g puck in 100&nbsp;mm and set it in one of six pockets of a turning table, 120&nbsp;mm across.</li>
+        <li>Stop it under a label head, take it out half a turn later and carry it 100&nbsp;mm out.</li>
+        <li>Hold it still within 3&nbsp;mm wherever it changes hands.</li>
+        <li>Every 2 seconds, from one turning shaft, with the parts made to a ±0.3&nbsp;mm tolerance and the table to ±0.05&nbsp;mm.</li>
+      </ul>
+    </div>
+    <div class="beat">
+      <h3><span>2</span>The machine</h3>
+      <video src="line-3.mp4" poster="line-3.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="The line that came back, running"></video>
+      <p>Three machines, timed to hand the puck on.</p>
+      <p class="sim">Shown at half speed.</p>
+    </div>
+    <div class="beat">
+      <h3><span>3</span>The proof</h3>
+      <p class="big">99 of 100</p>
+      <p>copies of the whole line, each built with those errors and its shafts set up to half a degree off, still did the job.</p>
+      <p class="sim">Simulated, not built.</p>
+    </div>
+  </div>
+</section>
+</template>
+<template id="line-4" data-page="line-4.html">
+<section id="example" data-line="4">
+  <h2>One example</h2>
+  <div class="beats">
+    <div class="beat">
+      <h3><span>1</span>The need</h3>
+      <ul>
+        <li>Bring a 60&nbsp;×&nbsp;40&nbsp;×&nbsp;30&nbsp;mm, 200&nbsp;g carton in 100&nbsp;mm, long side first.</li>
+        <li>Turn it a quarter turn on its way, so it leaves short side first, and carry it 240&nbsp;mm out.</li>
+        <li>Hold it still within 3&nbsp;mm wherever it changes hands.</li>
+        <li>Every 2 seconds, from one turning shaft, with the parts made to a ±0.3&nbsp;mm tolerance and the table to ±0.05&nbsp;mm.</li>
+      </ul>
+    </div>
+    <div class="beat">
+      <h3><span>2</span>The machine</h3>
+      <video src="line-4.mp4" poster="line-4.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="The line that came back, running"></video>
+      <p>Three machines, timed to hand the carton on.</p>
+      <p class="sim">Shown at half speed.</p>
+    </div>
+    <div class="beat">
+      <h3><span>3</span>The proof</h3>
+      <p class="big">96 of 100</p>
+      <p>copies of the whole line, each built with those errors and its shafts set up to half a degree off, still did the job.</p>
+      <p class="sim">Simulated, not built.</p>
+    </div>
+  </div>
+</section>
+</template>
+<template id="line-5" data-page="line-5.html">
+<section id="example" data-line="5">
+  <h2>One example</h2>
+  <div class="beats">
+    <div class="beat">
+      <h3><span>1</span>The need</h3>
+      <ul>
+        <li>Pass a 60&nbsp;×&nbsp;40&nbsp;×&nbsp;30&nbsp;mm, 200&nbsp;g carton through three stations: in 100&nbsp;mm, across 120&nbsp;mm, out 100&nbsp;mm.</li>
+        <li>Set it down in a rest that fits it between moves, and hold it still within 3&nbsp;mm wherever it changes hands.</li>
+        <li>Stop it under a label head once on the way.</li>
+        <li>Every 2 seconds, from one turning shaft, with every part made to a ±0.3&nbsp;mm tolerance.</li>
+      </ul>
+    </div>
+    <div class="beat">
+      <h3><span>2</span>The machine</h3>
+      <video src="line-5.mp4" poster="line-5.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="The line that came back, running"></video>
+      <p>Three machines, timed to hand the carton on.</p>
+      <p class="sim">Shown at half speed.</p>
+    </div>
+    <div class="beat">
+      <h3><span>3</span>The proof</h3>
+      <p class="big">100 of 100</p>
+      <p>copies of the whole line, each built with those errors and its shafts set up to half a degree off, still did the job.</p>
+      <p class="sim">Simulated, not built.</p>
+    </div>
+  </div>
+</section>
+</template>
+<noscript>
+<section id="example" data-line="1">
+  <h2>One example</h2>
+  <div class="beats">
+    <div class="beat">
+      <h3><span>1</span>The need</h3>
+      <ul>
+        <li>Pass a 25&nbsp;mm, 20&nbsp;g puck through five stations: in 100&nbsp;mm, three moves of 120&nbsp;mm, out 100&nbsp;mm.</li>
+        <li>Set it down in a rest between moves, and hold it still within 3&nbsp;mm wherever it changes hands.</li>
+        <li>Stop it under a label head twice on the way.</li>
+        <li>Every 2 seconds, from one turning shaft, with every part made to a ±0.3&nbsp;mm tolerance.</li>
+      </ul>
+    </div>
+    <div class="beat">
+      <h3><span>2</span>The machine</h3>
+      <video src="line-1.mp4" poster="line-1.jpg" autoplay muted loop playsinline preload="auto"
+        aria-label="The line that came back, running"></video>
+      <p>Five machines, timed to hand the puck on.</p>
+      <p class="sim">Shown at half speed.</p>
+    </div>
+    <div class="beat">
+      <h3><span>3</span>The proof</h3>
+      <p class="big">100 of 100</p>
+      <p>copies of the whole line, each built with those errors and its shafts set up to half a degree off, still did the job.</p>
+      <p class="sim">Simulated, not built.</p>
+    </div>
+  </div>
+</section>
+</noscript>
+<script>
+// One line at random on each load, as the clip above. Without script, line 1 shows. The lines wait in their
+// templates, so only the picked line's clip loads; "Explore this line" goes to the picked line's page.
+(function () {
+  var n = 1 + Math.floor(Math.random() * 5);
+  var t = document.getElementById("line-" + n);
+  document.currentScript.before(t.content.cloneNode(true));
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("explore-link").href = t.getAttribute("data-page") + "?fps";
+  });
+})();
+</script>
+<p id="request"><a id="explore-link" href="line.html?fps">Explore this line</a><a href="request.html">Request a design</a></p>
 </main>
 </body>
 </html>
