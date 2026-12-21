@@ -1,8 +1,8 @@
 // Made by page_data.js from the form script. Do not edit by hand.
 var FORM = {
  "title": "Request a mechanism design",
- "intro": "Tell us what your mechanism must do, whether it is for a machine, a product, a robot, something worn, or a sculpture. Mechanismo designs it, checks it in simulation, and sends you the design with drawings and a report. Results are simulated, not built. We reply by email, often with a few questions first.\n\nMost answers are picks from a list. If you are not sure, pick \"Not sure\", or skip a question that does not apply, and we will ask.",
- "confirmation": "Thank you. Your request has arrived, and we will reply by email, often with a few questions first. Results are simulated, not built.",
+ "intro": "Tell us what your mechanism must do, whether it is for a machine, a product, a robot, something worn, or a sculpture. Mechanismo designs it, checks it in simulation, and sends you the design with drawings and a report. We reply by email, often with a few questions first.\n\nMost answers are picks from a list. If you are not sure, pick \"Not sure\", or skip a question that does not apply, and we will ask.",
+ "confirmation": "Thank you. Your request has arrived, and we will reply by email, often with a few questions first.",
  "questions": [
   {
    "key": "purpose",
@@ -972,7 +972,7 @@ var FORM = {
    "title": "Before you send",
    "req": true,
    "choices": [
-    "I understand that Mechanismo designs and checks mechanisms in simulation: results are simulated, not built. Mechanismo may email me about this request."
+    "I understand that Mechanismo may email me about this request."
    ]
   }
  ],
